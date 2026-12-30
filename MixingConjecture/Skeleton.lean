@@ -7,14 +7,16 @@ Joint packets, test functions, discriminants and zeros of `L`-functions are abst
 and functions.  The theorems of Blomer–Brumley–Khayutin (mixing under GRH and Ramanujan)
 and of Blomer–Brumley–Radziwiłł (joinings under a zero-free region for `L(s, χ_{-D})`)
 are recorded as named hypotheses, and so are the generalized Riemann hypothesis and the
-Ramanujan conjecture, which the paper takes from the `GL(n)` library.  From these we
-derive:
+Ramanujan conjecture, which the paper takes from the `GL(n)` library, and the quasi-Riemann
+bound `Re ρ ≤ 7/8` for the zeros of Dirichlet `L`-functions, which the paper takes from
+OpenAI's theorem.  From these we derive:
 
 * the mixing theorem with a rate that is uniform in the shift, and its limit form: the
   deviation tends to zero whenever the minimal norm `q` and the discriminant `D` tend to
   infinity;
-* the joinings theorem for every sequence of discriminants, by checking that GRH gives
-  the zero-free region with the scale `ψ(D) = log D / (100 log log D)`.
+* the joinings theorem for every sequence of discriminants, by checking that the
+  quasi-Riemann bound (and a fortiori GRH) gives the zero-free region with the scale
+  `ψ(D) = log D / (200 log log D)`.
 -/
 
 open Real Filter Topology
@@ -120,30 +122,44 @@ def ZeroFreeCriterion : Prop :=
         J.zeros (u n) ∩ region Ψ (Real.log (J.disc (u n))) = ∅) →
       Tendsto (J.err ∘ u) atTop (𝓝 0)
 
+/-- The quasi-Riemann bound for the `L`-functions `L(s, χ_{-D})`: every zero in the family
+has real part at most `7/8`. -/
+def QuasiRH : Prop := ∀ i, ∀ ρ ∈ J.zeros i, ρ.re ≤ 7 / 8
+
 /-- The Riemann hypothesis for the `L`-functions `L(s, χ_{-D})`: every zero in the family
 has real part at most `1/2`. -/
 def RH : Prop := ∀ i, ∀ ρ ∈ J.zeros i, ρ.re ≤ 1 / 2
 
-/-- Under RH the region defined by `ψ(D) = log D / (100 log log D)` is free of zeros. -/
-theorem zeros_inter_region_eq_empty (hRH : J.RH) (i : J.Ix) {L : ℝ} (hL : 1000 ≤ L) :
+/-- The Riemann hypothesis implies the quasi-Riemann bound. -/
+theorem quasiRH_of_RH (hRH : J.RH) : J.QuasiRH := fun i ρ hρ ↦ (hRH i ρ hρ).trans (by norm_num)
+
+/-- Under the quasi-Riemann bound the region defined by `ψ(D) = log D / (200 log log D)` is
+free of zeros. -/
+theorem zeros_inter_region_eq_empty (hQ : J.QuasiRH) (i : J.Ix) {L : ℝ} (hL : 2000 ≤ L) :
     J.zeros i ∩ region scale L = ∅ := by
   ext ρ
   simp only [Set.mem_inter_iff, Set.mem_empty_iff_false, iff_false, not_and]
   intro hρ hreg
   rw [region, Set.mem_ofPred_eq] at hreg
-  have h1 := hRH i ρ hρ
+  have h1 := hQ i ρ hρ
   have h2 := region_edge hL
   linarith [hreg.1]
 
-/-- **Joinings theorem, logical form.**  GRH and the theorem of Blomer–Brumley–Radziwiłł
-give equidistribution of the joint packets along every sequence of discriminants. -/
-theorem joinings (hRH : J.RH) (hBBR : J.ZeroFreeCriterion) (u : ℕ → J.Ix)
+/-- **Joinings theorem, logical form.**  The quasi-Riemann bound and the theorem of
+Blomer–Brumley–Radziwiłł give equidistribution of the joint packets along every sequence of
+discriminants. -/
+theorem joinings (hQ : J.QuasiRH) (hBBR : J.ZeroFreeCriterion) (u : ℕ → J.Ix)
     (hD : Tendsto (J.disc ∘ u) atTop atTop) : Tendsto (J.err ∘ u) atTop (𝓝 0) := by
   apply hBBR scale tendsto_scale_atTop tendsto_scale_div_self u hD
   have hL : Tendsto (fun n ↦ Real.log (J.disc (u n))) atTop atTop :=
     Real.tendsto_log_atTop.comp hD
-  filter_upwards [hL.eventually_ge_atTop 1000] with n hn
-  exact ⟨one_le_scale hn, J.zeros_inter_region_eq_empty hRH (u n) hn⟩
+  filter_upwards [hL.eventually_ge_atTop 2000] with n hn
+  exact ⟨one_le_scale hn, J.zeros_inter_region_eq_empty hQ (u n) hn⟩
+
+/-- The same conclusion under the Riemann hypothesis for `L(s, χ_{-D})`. -/
+theorem joinings_of_RH (hRH : J.RH) (hBBR : J.ZeroFreeCriterion) (u : ℕ → J.Ix)
+    (hD : Tendsto (J.disc ∘ u) atTop atTop) : Tendsto (J.err ∘ u) atTop (𝓝 0) :=
+  J.joinings (J.quasiRH_of_RH hRH) hBBR u hD
 
 end JoiningFamily
 

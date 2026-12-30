@@ -25,4 +25,6 @@ open MixingConjecture
 #print axioms MixingFamily.tendsto_err
 #print axioms mixing
 #print axioms JoiningFamily.zeros_inter_region_eq_empty
+#print axioms JoiningFamily.quasiRH_of_RH
 #print axioms JoiningFamily.joinings
+#print axioms JoiningFamily.joinings_of_RH
