@@ -1,8 +1,8 @@
-# Simultaneous equidistribution and effective mixing: Lean formalisation
+# Simultaneous equidistribution conjecture of Michel–Venkatesh: Lean formalisation
 
 This repository contains the Lean 4 formalisation that accompanies the paper
 
-> Deep Bhattacharjee, *Proof of the Simultaneous Equidistribution Conjecture for Heegner Packets and of Effective Mixing on Arithmetic Surfaces* (2026).
+> Deep Bhattacharjee, *Proof of the Simultaneous Equidistribution Conjecture of Michel–Venkatesh* (2026).
 
 The paper proves the simultaneous equidistribution conjecture of Michel and Venkatesh for Heegner packets in products of two quaternionic varieties over Q along all fundamental discriminants, the Aka–Einsiedler–Shapira conjecture for squarefree integers and the joint equidistribution of supersingular reductions of CM elliptic curves at two primes; the mixing conjecture on compact arithmetic surfaces with a rate uniform in the discriminant and the shift; and sparse equidistribution for subgroups of index up to the fourth root of the discriminant.
 
