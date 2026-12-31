@@ -6,7 +6,7 @@ This repository holds one Lean 4 library for each programme: `MixingConjecture/`
 
 The library `MixingConjecture/` accompanies the paper
 
-> Deep Bhattacharjee, *Proof of the Simultaneous Equidistribution Conjecture of Michel–Venkatesh* (2026).
+> Deep Bhattacharjee, *Proof of the Simultaneous Equidistribution Conjecture of Michel–Venkatesh*, alphaXiv (2026), [doi:10.83249/mm4b-9k87](https://doi.org/10.83249/mm4b-9k87).
 
 The paper proves the simultaneous equidistribution conjecture of Michel and Venkatesh for Heegner packets in products of two quaternionic varieties over Q along all fundamental discriminants, the Aka–Einsiedler–Shapira conjecture for squarefree integers and the joint equidistribution of supersingular reductions of CM elliptic curves at two primes; the mixing conjecture on compact arithmetic surfaces with a rate uniform in the discriminant and the shift; and sparse equidistribution for subgroups of index up to the fourth root of the discriminant.
 
@@ -28,7 +28,7 @@ The formalisation covers the finite Fourier analysis on class groups, the bookke
 
 The library `HassePrinciple/` accompanies the paper
 
-> Deep Bhattacharjee, *Proof of the Hasse Principle for Cubic Forms in Eight Variables* (2026).
+> Deep Bhattacharjee, *Proof of the Hasse Principle for Cubic Forms in Eight Variables*, alphaXiv (2026), [doi:10.83249/y3py-9z57](https://doi.org/10.83249/y3py-9z57).
 
 The paper proves the Hasse–Weil hypothesis of Hooley and Heath-Brown (analytic continuation, functional equation and Riemann hypothesis, with a uniform conductor bound) for the hyperplane sections of every nonsingular cubic hypersurface in an even number of variables, and deduces: the Hasse principle for nonsingular cubic forms in eight variables with an asymptotic formula; the almost-all representation theorem for nonsingular quaternary cubic forms; Hypothesis K* of Hardy and Littlewood for cubes; the bound for diagonal quaternary cubic forms; and the asymptotic formulae for sums of seven and eight cubes.
 
@@ -54,7 +54,7 @@ The formalisation covers the prime-modulus identity between the exponential sums
 
 The library `Paramodularity/` accompanies the paper
 
-> Deep Bhattacharjee, *Proof of the Paramodularity of Abelian Surfaces* (2026).
+> Deep Bhattacharjee, *Proof of the Paramodularity of Abelian Surfaces*, alphaXiv (2026), [doi:10.83249/1br6-4v56](https://doi.org/10.83249/1br6-4v56).
 
 The paper proves that every abelian surface A over Q with End_Q(A) = Z is paramodular: there is a weight-two Siegel paramodular newform of level the conductor of A, with rational eigenvalues, orthogonal to the Gritsenko lifts and unique up to scaling, whose spin L-function is L(A, s). It proves the analogue for abelian fourfolds with multiplication by an indefinite quaternion algebra (with L(B, s) = L(f, s, spin)^2), shows that no such form exists for definite quaternion algebras (so the modified conjecture of Brumer and Kramer holds exactly with indefinite algebras), proves the analogue over totally real fields for paramodular representations of PGSp(4), and proves the paramodular conjecture of Brumer and Kramer in both directions at every prime level below 600 and every composite squarefree level below 300.
 
