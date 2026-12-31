@@ -1,5 +1,6 @@
 import MixingConjecture
 import HassePrinciple
+import Paramodularity
 open MixingConjecture
 #print axioms jointPeriod_char
 #print axioms jointPeriod_synth
@@ -69,3 +70,44 @@ open HassePrinciple
 #print axioms singular_series_exponent
 #print axioms theoremA
 #print axioms theoremsCDE
+#print axioms Paramodularity.andrianov_eq_surfaceFactor_iff
+#print axioms Paramodularity.symplectic_factor
+#print axioms Paramodularity.newton_two
+#print axioms Paramodularity.grit_gap
+#print axioms Paramodularity.eigen_checks
+#print axioms Paramodularity.sq_eq_one_of_transpose
+#print axioms Paramodularity.kronecker_symmetry
+#print axioms Paramodularity.alt_of_symm
+#print axioms Paramodularity.symm_of_alt
+#print axioms Paramodularity.fixed_iff_symm
+#print axioms Paramodularity.fixed_iff_alt
+#print axioms Paramodularity.alt_two_iff
+#print axioms Paramodularity.symm_two_iff
+#print axioms Paramodularity.adjugate_fixed_iff
+#print axioms Paramodularity.symm_prop_alt_eq_zero
+#print axioms Paramodularity.pure_sq_re_neg
+#print axioms Paramodularity.canonical_not_positive
+#print axioms Paramodularity.q8_identities
+#print axioms Paramodularity.qm_level_eq_one
+#print axioms Paramodularity.toric_rank_one
+#print axioms Paramodularity.factor_prime
+#print axioms Paramodularity.factor_249
+#print axioms Paramodularity.factor_295
+#print axioms Paramodularity.levels_squarefree
+#print axioms Paramodularity.bijective_of_injective_card
+#print axioms Paramodularity.theoremA_existsUnique
+#print axioms Paramodularity.attach_spec
+#print axioms Paramodularity.attach_injective
+#print axioms Paramodularity.theoremD_bijective
+#print axioms Paramodularity.theoremB
+#print axioms Paramodularity.Counts.nonresidues
+#print axioms Paramodularity.Counts.row249
+#print axioms Paramodularity.Counts.row277
+#print axioms Paramodularity.Counts.row295
+#print axioms Paramodularity.Counts.row349
+#print axioms Paramodularity.Counts.row353
+#print axioms Paramodularity.Counts.row389
+#print axioms Paramodularity.Counts.row461
+#print axioms Paramodularity.Counts.row523
+#print axioms Paramodularity.Counts.row587a
+#print axioms Paramodularity.Counts.row587b

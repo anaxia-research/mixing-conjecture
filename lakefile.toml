@@ -1,5 +1,5 @@
 name = "MixingConjecture"
-defaultTargets = ["MixingConjecture", "HassePrinciple"]
+defaultTargets = ["MixingConjecture", "HassePrinciple", "Paramodularity"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -15,3 +15,6 @@ name = "MixingConjecture"
 
 [[lean_lib]]
 name = "HassePrinciple"
+
+[[lean_lib]]
+name = "Paramodularity"
