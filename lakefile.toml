@@ -1,5 +1,5 @@
 name = "MixingConjecture"
-defaultTargets = ["MixingConjecture"]
+defaultTargets = ["MixingConjecture", "HassePrinciple"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -12,3 +12,6 @@ rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
 
 [[lean_lib]]
 name = "MixingConjecture"
+
+[[lean_lib]]
+name = "HassePrinciple"
