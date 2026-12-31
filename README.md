@@ -28,7 +28,7 @@ The formalisation covers the finite Fourier analysis on class groups, the bookke
 
 The library `HassePrinciple/` accompanies the paper
 
-> Deep Bhattacharjee, *Proof of the Hasse Principle for Cubic Forms in Eight Variables*, alphaXiv (2026), [alphaxiv.org/abs/2612.hasse-principle-cubic-forms-eight-variables](https://www.alphaxiv.org/abs/2612.hasse-principle-cubic-forms-eight-variables).
+> Deep Bhattacharjee, *Proof of the Hasse Principle for Cubic Forms in Eight Variables*, alphaXiv (2026), [doi:10.83249/y3py-9z57](https://doi.org/10.83249/y3py-9z57).
 
 The paper proves the Hasse–Weil hypothesis of Hooley and Heath-Brown (analytic continuation, functional equation and Riemann hypothesis, with a uniform conductor bound) for the hyperplane sections of every nonsingular cubic hypersurface in an even number of variables, and deduces: the Hasse principle for nonsingular cubic forms in eight variables with an asymptotic formula; the almost-all representation theorem for nonsingular quaternary cubic forms; Hypothesis K* of Hardy and Littlewood for cubes; the bound for diagonal quaternary cubic forms; and the asymptotic formulae for sums of seven and eight cubes.
 
