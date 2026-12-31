@@ -54,7 +54,7 @@ The formalisation covers the prime-modulus identity between the exponential sums
 
 The library `Paramodularity/` accompanies the paper
 
-> Deep Bhattacharjee, *Proof of the Paramodularity of Abelian Surfaces*, alphaXiv (2026), [alphaxiv.org/abs/2612.paramodularity-abelian-surfaces](https://www.alphaxiv.org/abs/2612.paramodularity-abelian-surfaces).
+> Deep Bhattacharjee, *Proof of the Paramodularity of Abelian Surfaces*, alphaXiv (2026), [doi:10.83249/1br6-4v56](https://doi.org/10.83249/1br6-4v56).
 
 The paper proves that every abelian surface A over Q with End_Q(A) = Z is paramodular: there is a weight-two Siegel paramodular newform of level the conductor of A, with rational eigenvalues, orthogonal to the Gritsenko lifts and unique up to scaling, whose spin L-function is L(A, s). It proves the analogue for abelian fourfolds with multiplication by an indefinite quaternion algebra (with L(B, s) = L(f, s, spin)^2), shows that no such form exists for definite quaternion algebras (so the modified conjecture of Brumer and Kramer holds exactly with indefinite algebras), proves the analogue over totally real fields for paramodular representations of PGSp(4), and proves the paramodular conjecture of Brumer and Kramer in both directions at every prime level below 600 and every composite squarefree level below 300.
 
