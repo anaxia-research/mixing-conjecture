@@ -1,6 +1,6 @@
 # Lean formalisations of the research programmes of Deep Bhattacharjee (2026)
 
-This repository holds one Lean 4 library for each programme: `MixingConjecture/` for Programme 1 and `HassePrinciple/` for Programme 2.
+This repository holds one Lean 4 library for each programme: `MixingConjecture/` for Programme 1, `HassePrinciple/` for Programme 2 and `Paramodularity/` for Programme 3.
 
 ## Programme 1: the simultaneous equidistribution conjecture of Michel–Venkatesh
 
@@ -50,9 +50,39 @@ The formalisation covers the prime-modulus identity between the exponential sums
 | Theorem A, logical form | Theorem F with Heath-Brown (n ≥ 10), Hooley (n = 9) and Hooley's conditional theorem (n = 8) gives the Hasse principle for n ≥ 8 | `HassePrinciple/Skeleton.lean`: `CubicForms`, `TheoremF`, `CircleMethod`, `theoremA` |
 | Theorems C, D, E, logical form | Hypothesis HW for the sections of x₁³+⋯+x₆³ and for diagonal quaternary forms gives K*, the quaternary bound and the seven-cube formula | `HassePrinciple/Skeleton.lean`: `theoremsCDE` |
 
+## Programme 3: the paramodularity of abelian surfaces
+
+The library `Paramodularity/` accompanies the paper
+
+> Deep Bhattacharjee, *Proof of the Paramodularity of Abelian Surfaces* (2026).
+
+The paper proves that every abelian surface A over Q with End_Q(A) = Z is paramodular: there is a weight-two Siegel paramodular newform of level the conductor of A, with rational eigenvalues, orthogonal to the Gritsenko lifts and unique up to scaling, whose spin L-function is L(A, s). It proves the analogue for abelian fourfolds with multiplication by an indefinite quaternion algebra (with L(B, s) = L(f, s, spin)^2), shows that no such form exists for definite quaternion algebras (so the modified conjecture of Brumer and Kramer holds exactly with indefinite algebras), proves the analogue over totally real fields for paramodular representations of PGSp(4), and proves the paramodular conjecture of Brumer and Kramer in both directions at every prime level below 600 and every composite squarefree level below 300.
+
+The formalisation covers the algebra of the Euler factors, the linear algebra of invariant forms and of involutions of quaternion algebras, the conductor arithmetic, the twenty point counts of Table 1 (by kernel evaluation, without `native_decide`), and the logical structure of Theorems A, B and D. The reciprocity theorem of the GL(n) library, Arthur's classification for GSp(4) in the form of Gee–Taïbi, the paramodular newform theory of Roberts–Schmidt, Faltings' isogeny theorem and the computations of Poor, Shurman and Yuen enter as named assumptions; everything else is proved.
+
+### Closure map (Programme 3)
+
+| Paper | Statement | Lean |
+|---|---|---|
+| (2.1), Theorem A(a), (d) | Andrianov's factor 1 − λ_p X + (λ_p² − λ_{p²} − 1)X² − pλ_p X³ + p²X⁴ equals 1 − aX + bX² − paX³ + p²X⁴ iff λ_p = a and λ_{p²} = a² − b − 1 | `Paramodularity/Euler.lean`: `andrianov_eq_surfaceFactor_iff` |
+| Section 4 (shape of L_p) | (1−αX)(1−(q/α)X)(1−βX)(1−(q/β)X) = 1 − sX + tX² − qsX³ + q²X⁴ | `Paramodularity/Euler.lean`: `symplectic_factor` |
+| Appendix A.4 | Newton's identity 2e₂ = s₁² − s₂; the three eigenvalue checks at p = 3 | `Paramodularity/Euler.lean`: `newton_two`, `eigen_checks` |
+| Remark 6.1 | (√p − 1)² > 4√p for p ≥ 34 | `Paramodularity/Euler.lean`: `grit_gap` |
+| Lemma 7.2 | if β ⊗ γ is alternating and γᵀ = cγ ≠ 0, then c² = 1 and cβᵀ = −β; γ symmetric forces β alternating and conversely | `Paramodularity/Forms.lean`: `sq_eq_one_of_transpose`, `kronecker_symmetry`, `alt_of_symm`, `symm_of_alt` |
+| Lemma 7.2 (fixed spaces) | φ is fixed by φ ↦ G⁻¹φᵀG iff Gφ is symmetric (G symmetric) or alternating (G alternating); alternating 2 × 2 matrices form a line; symmetric ones are cut out by one equation; the adjugate fixes exactly the scalars | `Paramodularity/Forms.lean`: `fixed_iff_symm`, `fixed_iff_alt`, `alt_two_iff`, `symm_two_iff`, `adjugate_fixed_iff` |
+| Theorem B(b) | a symmetric form proportional to an alternating form vanishes (char ≠ 2) | `Paramodularity/Forms.lean`: `symm_prop_alt_eq_zero` |
+| Lemma A.3(b) | in (a, b)_Q with a, b < 0, trd(y²) < 0 for nonzero pure y; for a > 0 the canonical involution is not positive | `Paramodularity/Forms.lean`: `pure_sq_re_neg`, `canonical_not_positive` |
+| Lemma A.4 | the square-root identities behind the Q8 field | `Paramodularity/Forms.lean`: `q8_identities` |
+| Theorem D (B_N = ∅) | N = n²m, m ∣ gcd(30, n), N squarefree ⟹ N = 1 | `Paramodularity/Conductor.lean`: `qm_level_eq_one` |
+| Lemma 9.1 | t + 2u + δ = 1 with wild ramification forcing t + 2u ≥ 1 gives t = 1, u = δ = 0; factorisations of a prime, 249 and 295 | `Paramodularity/Conductor.lean`: `toric_rank_one`, `factor_prime`, `factor_249`, `factor_295`, `levels_squarefree` |
+| Table 1, Appendix A.4 | for the ten curves and p = 7, 11: #C(F_p), #C(F_{p²}) from F = 4f + h², and the values (a_p, b_p) | `Paramodularity/Counts.lean`: `nonresidues`, `row249`, `row277`, `row295`, `row349`, `row353`, `row389`, `row461`, `row523`, `row587a`, `row587b` |
+| Theorem A, logical form | existence and uniqueness of the attached line; injectivity of A ↦ f_A | `Paramodularity/Skeleton.lean`: `InputsA`, `theoremA_existsUnique`, `attach_spec`, `attach_injective` |
+| Theorem D, logical form | an injection between finite sets with the PSY and Brumer–Kramer cardinality bounds is a bijection | `Paramodularity/Conductor.lean`: `bijective_of_injective_card`; `Paramodularity/Skeleton.lean`: `theoremD_bijective` |
+| Theorem B, logical form | an attached line exists iff the quaternion algebra is indefinite | `Paramodularity/Skeleton.lean`: `InputsB`, `theoremB` |
+
 ## Axioms
 
-Every theorem of both libraries depends only on the three standard axioms `propext`, `Classical.choice` and `Quot.sound`, and the development contains no `sorry`. To check:
+Every theorem of the three libraries depends only on the three standard axioms `propext`, `Classical.choice` and `Quot.sound`, and the development contains no `sorry`. To check:
 
 ```
 lake build
