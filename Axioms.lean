@@ -1,4 +1,5 @@
 import MixingConjecture
+import HassePrinciple
 open MixingConjecture
 #print axioms jointPeriod_char
 #print axioms jointPeriod_synth
@@ -28,3 +29,43 @@ open MixingConjecture
 #print axioms JoiningFamily.quasiRH_of_RH
 #print axioms JoiningFamily.joinings
 #print axioms JoiningFamily.joinings_of_RH
+open HassePrinciple
+#print axioms abs_log_ge
+#print axioms bad_factor_bound
+#print axioms threshold
+#print axioms sq_sum_le_card_mul
+#print axioms many_sums
+#print axioms lefschetz_normalisation
+#print axioms point_count_identity
+#print axioms scaling_count
+#print axioms pow_ne_one_of_orderOf
+#print axioms kappa_zero
+#print axioms kappa_ten_eleven
+#print axioms primitive_roots
+#print axioms sum_filter_le_two_mul
+#print axioms swan_chain
+#print axioms residues_distinct
+#print axioms dot_smul_right
+#print axioms addChar_sum
+#print axioms sum_dot_eq_zero
+#print axioms sum_mul_eq
+#print axioms sum_zeros_scale
+#print axioms exp_sum_prime
+#print axioms bettiSection_values
+#print axioms bettiPrim_values
+#print axioms three_dvd_betti
+#print axioms primSum_formula
+#print axioms hodge_values
+#print axioms hodge_sum
+#print axioms euler_characteristics
+#print axioms exponents
+#print axioms seven_cubes_exponents
+#print axioms cube_unit_mod_nine
+#print axioms cube_mod_nine
+#print axioms residue_mod_nine
+#print axioms cube_injective
+#print axioms cauchy_davenport_count
+#print axioms density_bounds
+#print axioms singular_series_exponent
+#print axioms theoremA
+#print axioms theoremsCDE
